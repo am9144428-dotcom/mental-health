@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صيدلية الروح</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#F7F5EE;--ink:#2E3820;--muted:#667055;--card:#FFFFFF;--line:#D6D9C2;--sage:#E3E8CF;--btn:#5E6E3B;--btnt:#FFFFFF;--wall:#EDEFDD;--cnt:#44532A;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1B2114;--ink:#ECEFDF;--muted:#A9B393;--card:#232B19;--line:#3A4529;--sage:#2E3820;--btn:#A9BB78;--btnt:#1B2114;--wall:#262E1B;--cnt:#6E7F45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B2114;--ink:#ECEFDF;--muted:#A9B393;--card:#232B19;--line:#3A4529;--sage:#2E3820;--btn:#A9BB78;--btnt:#1B2114;--wall:#262E1B;--cnt:#6E7F45;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.8}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px;text-align:center}
+.brand{font-weight:700;color:var(--btn);letter-spacing:.02em}
+h1{font-size:1.9rem;margin:6px 0 2px}
+.sub{color:var(--muted);margin:0 0 16px}
+.scene{width:100%;display:block;border-radius:18px;border:1px solid var(--line);background:var(--wall)}
+.who{font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;text-align:start;margin-bottom:12px;min-height:84px}
+.bubble p{margin:0 0 4px}.hi{color:var(--btn);font-weight:500}
+.prog{display:flex;gap:4px;margin:12px 0 4px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--btn)}
+.cnt{font-size:.85rem;color:var(--muted);text-align:start}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:start;margin:0 0 9px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--btn);background:transparent;color:var(--ink)}
+.opt:hover{background:var(--sage)}
+.main{background:var(--btn);color:var(--btnt);border:0;border-radius:14px;padding:12px 26px;font-weight:700;margin-top:8px}
+.main:disabled{opacity:.4;cursor:default}
+input{font:inherit;width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:center;margin:6px 0 14px}
+.pick{display:flex;gap:12px;justify-content:center}
+.ch{flex:1;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:8px 6px;color:var(--ink)}
+.ch svg{width:90px;height:120px}
+.ch[aria-pressed="true"]{border-color:var(--btn);background:var(--sage)}
+.rx{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:start}
+.rx h2{margin:0 0 2px;font-size:1.3rem}.rx h3{margin:14px 0 4px;font-size:1rem;color:var(--btn)}
+.rx ol{margin:4px 0;padding-inline-start:22px}.rx li{margin-bottom:6px}
+.orb{width:120px;height:120px;border-radius:50%;margin:34px auto;background:radial-gradient(circle at 35% 35%,var(--sage),var(--btn));transition:transform 4s ease-in-out}
+.big{font-size:1.4rem;font-weight:700;min-height:2.2em}
+.gift{position:relative;width:150px;height:150px;margin:20px auto;background:none;border:0}
+.gift svg{width:100%;height:100%;overflow:visible}
+.gift .lid{transition:transform .6s;transform-box:fill-box}
+.gift.open .lid{transform:translateY(-34px) rotate(-14deg)}
+.gift.open{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}30%{transform:rotate(-4deg)}70%{transform:rotate(4deg)}}
+.cf{position:fixed;font-size:1.6rem;animation:fly 1.6s ease-out forwards;pointer-events:none}
+@keyframes fly{to{transform:translate(var(--dx),-260px) rotate(200deg);opacity:0}}
+.gifts{display:flex;gap:10px;justify-content:center;margin:12px 0;animation:rise .7s}
+.gifts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.95rem}
+.gifts b{display:block;font-size:1.6rem}
+@keyframes rise{from{transform:translateY(20px);opacity:0}}
+.quote{background:var(--btn);color:var(--btnt);border-radius:18px;padding:20px;margin:10px 0;font-size:1.1rem}
+.fin{color:var(--muted);margin:14px 0}
+.bob{animation:bob .5s}
+@keyframes bob{50%{transform:translateY(-5px) scale(1.03)}}
+.ph{transform-box:fill-box;transform-origin:center bottom}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.snd{background:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:1.1rem;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var Q=[
+{q:"لو كان قلبك غرفةً، فأيّ الأضواء فيها مضاءٌ الآن؟",o:[["ضوءٌ خافتٌ يكاد ينطفئ","r","قد يكون الضوء الخافت قلباً أنهكه الركض، لا قلباً فقد نوره."],["أضواءٌ كثيرةٌ لا تهدأ","s","كثرة الأضواء تُتعب العين، فلنُطفئ بعضها بلطف."],["ضوءٌ دافئٌ، لكن لا زائر له","v","الضوء الدافئ يستحق ضيوفاً، ولن نتركه وحيداً."]]},
+{q:"ما الذي تحمله منذ زمنٍ بعيد، ولم يطلب منك أحدٌ أن تحمله؟",o:[["مسؤولياتٌ لا تنتهي","r","من يحمل كثيراً ينسى أنّ له ظهراً يتعب."],["أسئلةٌ تدور بلا جواب","s","بعض الأسئلة لا تطلب جواباً اليوم، بل استراحةً فقط."],["كلامٌ لم يُقَل لأحد","v","الكلام المحبوس أثقل مما يبدو."]]},
+{q:"متى خرجت منك آخر ضحكةٍ صادقة دون سبب؟",o:[["لا أذكر","r","ليس عيباً أن ننسى؛ المُرهَق تغيب عنه الأشياء الجميلة، وسنتذكرها معاً."],["قريباً، لكنها مرّت سريعاً","s","العابر قد يصير عادةً حين نمنحه مساحة."],["أضحك وأُخفي ما خلفها","v","قناع الضحكة يُتعب صاحبه، وهنا يمكنك أن تضعه جانباً."]]},
+{q:"أيّ جزءٍ منك لم ينل حقّه من الاهتمام هذا العام؟",o:[["جسدي","r","الجسد يحفظ كل ما نؤجله، وهو صبورٌ لكنه لا ينسى."],["عقلي الذي لا يصمت","s","العقل الذي لا يصمت يخاف أن يتوقف؛ طمئنه بأنك معه."],["قلبي الذي يشعر بصمت","v","القلب الذي يشعر بصمت يحتاج أذناً مصغية لا نصيحة."]]},
+{q:"حين يتحدث صوتك الداخلي عنك، فبأيّ نبرةٍ يتكلم غالباً؟",o:[["نبرة قاضٍ صارم","s","القاضي يصير صديقاً حين نبدأ بكلمةٍ لطيفة."],["نبرة مُتعبٍ يهمس: كفى","r","حين يهمس الجسد «كفى» فلنسمعه قبل أن يصرخ."],["نبرة غريبٍ لا يعرفني","v","كل غريبٍ يصير مألوفاً حين نصغي إليه."]]},
+{q:"أيّ مكانٍ تتمنى لو تلجأ إليه الآن؟",o:[["سريرٌ هادئ بلا مواعيد","r","الراحة ليست كسلاً، بل وقودٌ لا يُرى."],["شاطئٌ أو صحراء بلا ضجيج","s","الصمت مكانٌ حقيقي، ويمكن بناؤه في دقائق."],["مائدةٌ فيها من يسمعني","v","الجلوس مع من يسمعنا دواءٌ قديم لم يُخطئ يوماً."]]},
+{q:"ماذا تفعل بمشاعرك حين لا تجد من يفهمها؟",o:[["أنام أو أبتعد","r","الابتعاد استراحة، لكن لا نُطِل الغياب."],["أنشغل بكل شيء","s","الانشغال ملجأٌ مؤقت، والمشاعر تنتظرنا عند الباب بصبر."],["أكتبها أو أكتمها","v","الكتمان يحتاج متنفساً، والكتابة بدايةٌ جميلة."]]},
+{q:"ما الشيء الصغير الذي يعيد إليك بعض الطمأنينة؟",o:[["دفء كوبٍ بين يديّ","r","الدفء البسيط يعلّم الجسد أنه في أمان."],["صوت مطرٍ أو لحنٌ هادئ","s","الأصوات الرقيقة تنسج سكينةً حول الفوضى."],["رسالةٌ من عزيز","v","رسالةٌ واحدة قد تعيد ترتيب يومٍ بأكمله."]]},
+{q:"لو منحتك الحياة يوماً بلا واجبات، فبمَ تملؤه؟",o:[["نوماً عميقاً وصمتاً","r","ما أجمل أن نمنح أنفسنا ما نمنحه لغيرنا بسهولة."],["تأملاً وسيراً بلا وجهة","s","السير بلا وجهةٍ يعلّم الروح أنها لا تُسابق أحداً."],["لقاءً بمن أحب","v","لقاء الأحبة غذاءٌ لا تحمله الصيدليات، لكنه يُوصَف دائماً."]]},
+{q:"ما الكلمة التي تحتاج أن يقولها لك أحدهم الآن؟",o:[["«يمكنك أن ترتاح»","r","تستحق الراحة الآن، وأنا هنا أقولها لك."],["«ليس مطلوباً منك حلّ كل شيء الليلة»","s","لن نحلّ شيئاً الليلة، ويكفي أنك وصلت إلى هنا."],["«أنا أسمعك، ولست وحدك»","v","أنا أسمعك فعلاً، والجميع ممتنٌّ لأنك جئت."]]}
+];
+var R={
+r:{d:"إرهاقٌ روحيّ",t:"روحك تحتاج إلى استراحةٍ لا إلى إنجاز.",m:["يمكنك أن تشرب كوباً دافئاً ببطء، وتتذوق كل رشفة","يمكنك أن تغمض عينيك دقيقتين وأنت جالس، بلا هاتف","يمكنك أن تقول لنفسك قبل النوم: يكفيني ما فعلته اليوم"]},
+s:{d:"ضجيجٌ داخليّ",t:"روحك تحتاج إلى مساحةٍ من الصمت.",m:["يمكنك أن تتأمل غيمةً أو شجرةً من النافذة دقيقتين","يمكنك أن تكتب ما يشغلك في سطرين، ثم تتركه على الورقة","يمكنك أن تصغي إلى صوتٍ هادئ واحد دون أن تفعل شيئاً آخر"]},
+v:{d:"كلامٌ مكتوم",t:"روحك تحتاج إلى من يسمعها.",m:["يمكنك أن ترسل إلى من تحب: خطر ببالي أن أطمئن عليك","يمكنك أن تكتب ثلاث جمل عمّا يثقلك دون تنقيح","يمكنك أن تضع يدك على صدرك وتقول: ما أشعر به مسموعٌ عندي"]}
+};
+var S,app=document.getElementById("app");
+var AC=null,ON=true;
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
+function tone(f,t0,d,v,type,f2){var a=ac();if(!a||!ON)return;var n=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,n);if(f2)o.frequency.linearRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(v||.15,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d+.05)}
+var SFX={click:function(){tone(520,0,.12,.1)},reply:function(){tone(660,0,.5,.12);tone(880,.12,.6,.09)},inhale:function(){tone(220,0,4,.12,"sine",330)},exhale:function(){tone(330,0,6,.12,"sine",196)},pop:function(){tone(300,0,.15,.2,"triangle",900);[784,988,1175,1568].forEach(function(f,i){tone(f,.15+i*.1,.7,.1)})},done:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.18,1.2,.1)})}};
+document.addEventListener("click",function(e){var t=e.target;if(t.closest("#sn")){ON=!ON;t.closest("#sn").textContent=ON?"🔊":"🔇";if(ON)SFX.click();return}if(t.closest(".main,.ch"))SFX.click()});
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+
+function P(o,x,y,w,cls){
+ var s="#E8BC98",h=o.h,g=o.g,k="";
+ if(g)k+='<path d="M22 72Q20 22 60 20Q100 22 98 72L102 134Q60 146 18 134Z" fill="'+h+'"/>';
+ k+='<path d="M16 160Q18 112 60 108Q102 112 104 160Z" fill="'+(o.c?"#FFFFFF":o.sh)+'" stroke="'+(o.c?"#C9CFB4":"none")+'"/>';
+ if(o.c)k+='<path d="M60 112L47 160M60 112L73 160" stroke="#C9CFB4" fill="none"/><path d="M50 110L60 130L70 110Z" fill="'+o.sh+'"/><rect x="80" y="136" width="12" height="3" rx="1.5" fill="#5E6E3B"/>';
+ else k+='<path d="M50 110L60 122L70 110Z" fill="#FFFFFF"/>';
+ k+='<rect x="53" y="94" width="14" height="18" rx="6" fill="'+s+'"/><ellipse cx="60" cy="68" rx="25" ry="29" fill="'+s+'"/>';
+ if(!g)k+='<ellipse cx="34" cy="70" rx="3.5" ry="6" fill="'+s+'"/><ellipse cx="86" cy="70" rx="3.5" ry="6" fill="'+s+'"/>';
+ if(g)k+='<path d="M33 64Q22 100 28 134L42 132Q36 100 38 68Z" fill="'+h+'"/><path d="M87 64Q98 100 92 134L78 132Q84 100 82 68Z" fill="'+h+'"/>';
+ k+='<path d="M34 64Q30 33 60 32Q90 33 86 64Q80 47 60 46Q42 47 34 64Z" fill="'+h+'"/>';
+ k+='<circle cx="50" cy="70" r="2.6" fill="#2b2b2b"/><circle cx="70" cy="70" r="2.6" fill="#2b2b2b"/><path d="M45 62Q50 59 55 62M65 62Q70 59 75 62" stroke="'+h+'" stroke-width="1.6" fill="none"/><path d="M52 81Q60 88 68 81" stroke="#8a4b3c" stroke-width="2" fill="none" stroke-linecap="round"/>';
+ if(g)k+='<circle cx="44" cy="78" r="4" fill="#E9A59A" opacity=".5"/><circle cx="76" cy="78" r="4" fill="#E9A59A" opacity=".5"/>';
+ var v='<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+(w*1.333)+'" viewBox="0 0 120 160">'+k+'</svg>';
+ return cls?'<g class="'+cls+'">'+v+'</g>':v;
+}
+function who(g,ph){return g?{g:1,h:"#3B2A22",sh:ph?"#5E6E3B":"#B98C7A",c:ph}:{g:0,h:"#2F2420",sh:ph?"#5E6E3B":"#6F7F9A",c:ph}}
+function scene(g){
+ var k='<svg class="scene" viewBox="0 0 360 215">';
+ var cols=["#8FA05A","#C9D4A5","#5E6E3B","#B9C48D"];
+ [62,100].forEach(function(y){
+  k+='<rect x="14" y="'+y+'" width="332" height="4" rx="2" fill="#5E6E3B"/>';
+  for(var i=0;i<12;i++){var hh=18+(i*7+y)%11;k+='<rect x="'+(26+i*27)+'" y="'+(y-hh)+'" width="15" height="'+hh+'" rx="3" fill="'+cols[(i+(y>70?1:0))%4]+'"/><rect x="'+(28+i*27)+'" y="'+(y-hh-4)+'" width="11" height="4" rx="1" fill="#F7F5EE"/>';}
+ });
+ k+='<rect x="156" y="6" width="48" height="26" rx="8" fill="#5E6E3B"/><path d="M180 10v18M171 19h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+ k+=P(who(g,1),200,46,100,"ph");
+ k+='<rect x="0" y="162" width="360" height="53" fill="var(--cnt)"/><rect x="0" y="157" width="360" height="8" fill="#8FA05A"/>';
+ k+=P(who(g,0),50,56,96);
+ return k+'</svg>';
+}
+function head(){return '<div class="hd"><span class="brand">صيدلية الروح</span><button class="snd" id="sn" aria-label="تشغيل أو إيقاف الصوت">'+(ON?"🔊":"🔇")+'</button></div>'}
+
+function start(){
+ S={name:"",g:null,i:0,t:{r:0,s:0,v:0}};
+ app.innerHTML=head()+'<h1>اليوم العالمي للصحة النفسية</h1><p class="sub">١٠ أكتوبر، موعدٌ مع روحك</p>'+
+ '<input id="nm" maxlength="20" placeholder="اكتب اسمك هنا" aria-label="الاسم">'+
+ '<p class="sub">اختر من يدخل الصيدلية</p><div class="pick"><button class="ch" id="b1" aria-pressed="false"><svg viewBox="0 0 120 160">'+P(who(0,0),0,0,120)+'</svg><br>ولد</button><button class="ch" id="b2" aria-pressed="false"><svg viewBox="0 0 120 160">'+P(who(1,0),0,0,120)+'</svg><br>بنت</button></div>'+
+ '<button class="main" id="go" disabled>ادخل الصيدلية</button>';
+ function chk(){$("go").disabled=!($("nm").value.trim()&&S.g!==null)}
+ $("nm").oninput=chk;
+ [["b1",0],["b2",1]].forEach(function(a){$(a[0]).onclick=function(){S.g=a[1];$("b1").setAttribute("aria-pressed",String(a[1]===0));$("b2").setAttribute("aria-pressed",String(a[1]===1));chk()}});
+ $("go").onclick=function(){S.name=$("nm").value.trim();showQ()};
+}
+
+function bob(){var e=document.querySelector(".ph");if(!e)return;e.classList.remove("bob");void e.getBoundingClientRect();e.classList.add("bob")}
+
+function showQ(){
+ var q=Q[S.i],p="";
+ for(var i=0;i<10;i++)p+='<i class="'+(i<=S.i?"on":"")+'"></i>';
+ var o=q.o.map(function(a,j){return '<button class="opt" data-j="'+j+'">'+a[0]+'</button>'}).join("");
+ app.innerHTML=head()+scene(S.g)+'<div class="prog">'+p+'</div><div class="cnt">المحطة '+(S.i+1)+' من 10</div>'+
+ '<div class="who">'+(S.g?"الصيدلانية":"الصيدلاني")+'</div><div class="bubble" id="bub">'+(S.i===0?'<p class="hi">أهلاً بك يا '+esc(S.name)+'، تفضّل بالجلوس.</p>':"")+'<p>'+q.q+'</p></div><div id="opts">'+o+'</div>';
+ document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+  var a=q.o[+b.dataset.j];S.t[a[1]]++;
+  $("bub").innerHTML='<p>'+a[2]+'</p>';bob();SFX.reply();
+  $("opts").innerHTML='<button class="main" id="nx">'+(S.i===9?"اكتب الوصفة":"المحطة التالية")+'</button>';
+  $("nx").onclick=function(){S.i++;S.i<10?showQ():rx()};
+ }});
+}
+
+function rx(){
+ var k="r";["s","v"].forEach(function(x){if(S.t[x]>S.t[k])k=x});
+ var r=R[k];
+ app.innerHTML=head()+'<div class="rx"><h2>وصفةٌ روحية</h2><div class="sub">للمراجِع: '+esc(S.name)+'</div><h3>التشخيص</h3><p><b>'+r.d+'</b>. '+r.t+'</p><h3>العلاج، يُؤخذ اليوم وأنت جالس</h3><ol><li>'+r.m.join("</li><li>")+'</li></ol><h3>الجرعة الأولى الآن</h3><p>ثلاث دوراتٍ من التنفس العميق.</p></div><button class="main" id="nx">ابدأ العلاج</button>';
+ $("nx").onclick=breath;
+}
+
+function breath(){
+ app.innerHTML=head()+'<div class="orb" id="orb"></div><div class="big" id="bt">اجلس براحة، وأرخِ كتفيك</div><div class="sub" id="ct"></div><button class="main" id="st">ابدأ</button>';
+ $("st").onclick=function(){
+  $("st").style.display="none";var n=0,o=$("orb");
+  (function cyc(){
+   if(n===3){SFX.done();gift();return}
+   n++;$("ct").textContent="الدورة "+n+" من 3";
+   $("bt").textContent="شهيقاً عميقاً…";SFX.inhale();o.style.transitionDuration="4s";o.style.transform="scale(1.6)";
+   setTimeout(function(){$("bt").textContent="زفيراً بطيئاً…";SFX.exhale();o.style.transitionDuration="6s";o.style.transform="scale(1)";setTimeout(cyc,6000)},4000);
+  })();
+ };
+}
+
+function gift(){
+ app.innerHTML=head()+'<div class="big">أحسنت. لقد أتممت جرعتك</div><button class="gift" id="gf" aria-label="افتح هديتك"><svg viewBox="0 0 100 100"><rect x="14" y="44" width="72" height="48" rx="6" fill="#8FA05A"/><rect x="44" y="44" width="12" height="48" fill="#F7F5EE"/><g class="lid"><rect x="8" y="30" width="84" height="18" rx="6" fill="#5E6E3B"/><rect x="44" y="30" width="12" height="18" fill="#F7F5EE"/><path d="M50 30Q34 8 28 22Q30 32 50 30Q70 32 72 22Q66 8 50 30Z" fill="#F7F5EE"/></g></svg></button><p class="sub" id="gt">خذ هديتك، اضغط عليها</p><div id="gx"></div>';
+ $("gf").onclick=function(){
+  if($("gf").classList.contains("open"))return;
+  $("gf").classList.add("open");$("gt").textContent="";SFX.pop();
+  var em=["🌿","✨","🕊️","🤍","☀️","🍃"],r=$("gf").getBoundingClientRect();
+  for(var i=0;i<16;i++){var c=document.createElement("span");c.className="cf";c.textContent=em[i%6];c.style.left=(r.left+r.width/2)+"px";c.style.top=(r.top+30)+"px";c.style.setProperty("--dx",((Math.random()-.5)*300)+"px");document.body.appendChild(c);setTimeout(function(e){e.remove()},1700,c)}
+  $("gx").innerHTML='<div class="gifts"><div><b>🕊️</b>سكينة</div><div><b>🌿</b>أمل</div><div><b>☀️</b>ضياء</div></div><button class="main" id="nx">تابع</button>';
+  $("nx").onclick=end;
+ };
+}
+
+function end(){SFX.done();
+ app.innerHTML=head()+'<div class="quote">ليس الصيادلة معالِجي أبدانٍ وأمراضٍ فحسب، بل هم أيضاً من يمدّون إلى الأرواح يدَ الرفق، ويصنعون من الكلمة الطيبة دواءً لا يُباع.</div><p class="fin">في اليوم العالمي للصحة النفسية، تذكّر يا '+esc(S.name)+': روحك تستحق من العناية ما يستحقه جسدك. لا بأس أن تطلب العون، ولا بأس أن تستريح.</p><p class="big">رعاك الله، وطابت روحك.</p><button class="main" id="again">زيارةٌ جديدة</button>';
+ $("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
